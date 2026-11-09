@@ -97,36 +97,3 @@ def decrypt(privateKey, size, cipherMod, plainMod, poly_mod, ciphertext):
 
     #return the decrypted polynomial as an integer
     return int(decrypted_poly[0]) 
-
-
-#test functions 
-def main(): 
-    #set variables to test on 
-    size = 4 #4th degree polynomial
-    cmod = 11 
-    poly_mod = np.array([1,0,0,0,1]) #4th degree polynomial 
-    cipherMod = 2**15 
-    plaintextMod = 2**8 
-
-    # generate the private and public key pair 
-    publicKey, privateKey = keygen(size, cmod, poly_mod)
-    print(f"publicKey = {publicKey}")
-    print(f"privateKey = {privateKey}") 
-
-    #encrypt integers
-    encryptionTest1 = encrypt(publicKey, size, cipherMod, plaintextMod, poly_mod, 5) 
-    encryptionTest2 = encrypt(publicKey, size, cipherMod, plaintextMod, poly_mod, 5) 
-
-    #decrypt integers 
-    decryptionTest1 = decrypt(privateKey, size, cipherMod, plaintextMod, poly_mod, encryptionTest1) 
-    decryptionTest2 = decrypt(privateKey, size, cipherMod, plaintextMod, poly_mod, encryptionTest2) 
-
-    print(f"encryptionTest1: {encryptionTest1}") 
-    print(f"decryptionTest1: {decryptionTest1}") 
-
-    print(f"encryptionTest2: {encryptionTest2}") 
-    print(f"decryptionTest2: {decryptionTest2}") 
-
-
-if __name__ == "__main__": 
-    main()

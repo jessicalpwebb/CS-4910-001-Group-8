@@ -22,19 +22,3 @@ def polymul(x, y, cmod, poly_mod):
     #returns multiplied polynomial as an array of its coeffients ordered smallest degree to largest degree
     return np.int64(np.round(poly.polydiv(poly.polymul(x,y) % cmod, poly_mod)[1] % cmod)) 
 
-#test functions 
-def main(): 
-    #set variables to test on 
-    x = np.array([9, 0, 4, 7]) #3rd degree polynomial 
-    y = np.array([5, 3, 10, 1])  #3rd degree polynomial
-    cmod = 11
-    poly_mod = np.array([1,0,0,0,1]) #4th degree polynomial
-
-    #add x and y together 
-    print(f"polyadd:{x} + {y} = {polyadd(x, y, cmod, poly_mod)}") 
-
-    #multiply x and y together 
-    print(f"polymul: {x} * {y} = {polymul(x, y, cmod, poly_mod)}") 
-
-if __name__ == "__main__": 
-    main()
